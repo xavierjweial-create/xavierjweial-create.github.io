@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xavier Lamar Jewell | Portfolio</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --accent: #00e5ff;
+    --accent-dim: #00b8d4;
+    --text: #f5f5f5;
+    --text-muted: #a0a0a0;
+    --border: #2a2a2a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at 30% 20%, #1a1a2e 0%, var(--bg) 60%);
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #fff, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  .hero .headline {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .hero .contact-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+  }
+  .hero .cta {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.9rem 2.2rem;
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero .cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 229, 255, 0.3);
+    text-decoration: none;
+  }
+
+  /* Sections */
+  section { padding: 5rem 0; }
+  section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+  }
+  section h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  /* About */
+  .about p { font-size: 1.1rem; color: var(--text-muted); max-width: 700px; }
+
+  /* Skills Cloud */
+  .skills-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .skill-tag {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+    cursor: default;
+  }
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .skill-tag.foundational {
+    border-color: var(--accent);
+    background: rgba(0, 229, 255, 0.08);
+  }
+
+  /* Experience Grid */
+  .experience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .exp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.3s, border-color 0.3s;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .exp-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .exp-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+  }
+  .exp-card h3 { font-size: 1.25rem; margin-bottom: 0.3rem; }
+  .exp-card .dates { color: var(--accent); font-size: 0.85rem; margin-bottom: 0.8rem; }
+  .exp-card ul { list-style: none; }
+  .exp-card li { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.5rem; padding-left: 1rem; position: relative; }
+  .exp-card li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+
+  /* Certifications */
+  .certs { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .cert {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact .cta {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    border-radius: 8px;
+    font-size: 1.1rem;
+  }
+
+  /* Scroll animation helper */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2.4rem; }
+    section { padding: 3.5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Xavier Lamar Jewell</h1>
+      <p class="headline">Biohazard Remediation Specialist · Peer Mentor · Safety Professional</p>
+      <div class="contact-links">
+        <span>Los Angeles, CA</span>
+        <a href="tel:4242854205">(424) 285-4205</a>
+        <a href="mailto:XavierJewell@gmail.com">XavierJewell@gmail.com</a>
+      </div>
+      <a href="#contact" class="cta">Get in Touch</a>
+    </div>
+  </section>
+
+  <section id="about" class="fade-in">
+    <div class="container">
+      <h2>About</h2>
+      <p>Highly motivated and dependable professional with more than two decades of combined experience in biohazard remediation, construction, peer mentoring, and community support. Recognized for a strong work ethic, positive attitude, and unwavering commitment to workplace safety, with a proven ability to build trust, work well on a team, and stay focused under demanding conditions.</p>
+    </div>
+  </section>
+
+  <section id="skills" class="fade-in">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="skills-cloud">
+        <span class="skill-tag foundational">Cal/OSHA 10-Hour (Foundational Safety)</span>
+        <span class="skill-tag">Cal/OSHA 30-Hour</span>
+        <span class="skill-tag">Bloodborne Pathogen Safety</span>
+        <span class="skill-tag">Biohazard Remediation</span>
+        <span class="skill-tag">Hazardous Materials Handling</span>
+        <span class="skill-tag">Hazard Communication (HazCom)</span>
+        <span class="skill-tag">PPE Protocols</span>
+        <span class="skill-tag">Construction & Site Work</span>
+        <span class="skill-tag">Peer Mentoring</span>
+        <span class="skill-tag">Active Listening</span>
+        <span class="skill-tag">Conflict De-escalation</span>
+        <span class="skill-tag">Team Collaboration</span>
+        <span class="skill-tag">Community Outreach</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="fade-in">
+    <div class="container">
+      <h2>Experience</h2>
+      <div class="experience-grid">
+        <div class="exp-card">
+          <h3>Homeboy Industries</h3>
+          <div class="dates">Team Member · 2026 – Present</div>
+          <ul>
+            <li>Support daily operations in a fast-paced, team-based environment</li>
+            <li>Contribute to a culture of professionalism, accountability, and mutual respect</li>
+            <li>Demonstrate consistent reliability and strong work ethic</li>
+          </ul>
+        </div>
+        <div class="exp-card">
+          <h3>HFM</h3>
+          <div class="dates">Biohazard Remediation Technician · 2022 – 2025</div>
+          <ul>
+            <li>Performed trauma-scene cleanup in full compliance with Cal/OSHA and OSHA bloodborne pathogen standards</li>
+            <li>Safely handled, contained, and disposed of hazardous and biologically contaminated materials</li>
+            <li>Selected and maintained PPE to minimize exposure risk on every job</li>
+            <li>Maintained composure under physically and emotionally demanding conditions</li>
+          </ul>
+        </div>
+        <div class="exp-card">
+          <h3>Peer Mentor / Support Counselor</h3>
+          <div class="dates">1999 – 2022</div>
+          <ul>
+            <li>Provided one-on-one mentoring and emotional support for over two decades</li>
+            <li>Built trust-based relationships grounded in active listening and lived experience</li>
+            <li>Helped individuals develop healthy coping strategies</li>
+          </ul>
+        </div>
+        <div class="exp-card">
+          <h3>Big Brothers Big Sisters</h3>
+          <div class="dates">Volunteer Mentor · 2005 – 2018</div>
+          <ul>
+            <li>Mentored at-risk youth as a consistent positive role model</li>
+            <li>Designed activities to build confidence, communication, and decision-making skills</li>
+            <li>Partnered with coordinators to track progress and tailor support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs" class="fade-in">
+    <div class="container">
+      <h2>Certifications</h2>
+      <div class="certs">
+        <span class="cert">Cal/OSHA 10-Hour Certification</span>
+        <span class="cert">Cal/OSHA 30-Hour Certification</span>
+        <span class="cert">Bloodborne Pathogen Safety</span>
+        <span class="cert">Biohazard Remediation</span>
+        <span class="cert">Hazardous Materials Safety</span>
+        <span class="cert">Forklift Operation Certification</span>
+        <span class="cert">Nutrition & Fitness (1999 – 2020)</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact fade-in">
+    <div class="container">
+      <h2>Let's Connect</h2>
+      <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Ready to bring reliability, safety expertise, and lived experience to your team.</p>
+      <a href="mailto:XavierJewell@gmail.com" class="cta">Email Me</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Xavier Lamar Jewell. All rights reserved.
+  </footer>
+
+<script>
+  // Scroll-triggered animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in, .exp-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
